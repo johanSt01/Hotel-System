@@ -32,6 +32,6 @@ public class Hotel {
 
     private String telefono;
 
-    @OneToMany(mappedBy = "hotel", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "hotel",  cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Habitacion> habitaciones;
 }

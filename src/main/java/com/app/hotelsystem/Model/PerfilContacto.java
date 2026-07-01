@@ -26,6 +26,6 @@ public class PerfilContacto {
 
     private String nacionalidad;
 
-    @OneToOne(mappedBy = "perfilContacto", fetch = FetchType.LAZY)
+    @OneToOne(mappedBy = "perfilContacto")
     private Huesped huesped;
 }

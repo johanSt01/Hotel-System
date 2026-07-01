@@ -28,7 +28,7 @@ public class Habitacion {
 
     private boolean disponible;
 
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_hotel")
+    @ManyToOne
+    @JoinColumn(name = "hotel_id", nullable = false)
     private Hotel hotel;
 }

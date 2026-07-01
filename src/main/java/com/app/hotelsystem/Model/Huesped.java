@@ -32,10 +32,10 @@ public class Huesped {
     @Column(nullable = false, unique = true)
     private String email;
 
-    @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "perfil_contacto_id")
     private PerfilContacto perfilContacto;
 
-    @OneToMany(mappedBy = "huesped", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "huesped", cascade = CascadeType.ALL)
     private List<Reserva> reservas;
 }

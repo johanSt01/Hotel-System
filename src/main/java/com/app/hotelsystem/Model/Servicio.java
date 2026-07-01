@@ -26,6 +26,6 @@ public class Servicio {
 
     private boolean disponible;
 
-    @ManyToMany
+    @ManyToMany(mappedBy = "servicios")
     private List<Reserva> reservas;
 }

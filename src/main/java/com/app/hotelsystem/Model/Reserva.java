@@ -31,14 +31,19 @@ public class Reserva {
 
     private Double totalCalculado;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "idHuesped")
+    @ManyToOne
+    @JoinColumn(name = "huesped_id")
     private Huesped huesped;
 
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_habitacion")
+    @ManyToOne
+    @JoinColumn(name = "habitacion_id")
     private Habitacion habitacion;
 
     @ManyToMany
+    @JoinTable(
+            name = "reserva_servicio",
+            joinColumns = @JoinColumn(name = "reserva_id"),
+            inverseJoinColumns = @JoinColumn(name = "servicio_id")
+    )
     private List<Servicio> servicios;
 }
